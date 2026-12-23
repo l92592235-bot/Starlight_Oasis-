@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Globe, Lock, Magnet, Moon, Snowflake, Sparkles, Sun, Zap } from 'lucide-react';
+import { Globe, Lock, Magnet, Moon, Settings, Snowflake, Sparkles, Sun, Zap } from 'lucide-react';
 import {
   DESERT_UNIFIED_CHARACTERS,
   getLocalizedHero,
@@ -35,6 +35,7 @@ interface CharacterShopModalProps {
   desertUnlockedCount: number;
   upgrades: UpgradeLevels;
   onOpenWelcome: () => void;
+  onOpenSettings: () => void;
   onSwitchBiome: (biome: BiomeId) => void;
   onCharacterAction: (heroId: HeroCharacterId) => void;
   onBuyUpgrade: (key: UpgradeKey) => void;
@@ -58,6 +59,7 @@ export const CharacterShopModal: React.FC<CharacterShopModalProps> = ({
   desertUnlockedCount,
   upgrades,
   onOpenWelcome,
+  onOpenSettings,
   onSwitchBiome,
   onCharacterAction,
   onBuyUpgrade,
@@ -122,10 +124,20 @@ export const CharacterShopModal: React.FC<CharacterShopModalProps> = ({
             <span className="font-display text-sm sm:text-base font-bold text-white truncate">
               {t.gameTitle}
             </span>
-            <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-yellow-300 tabular-nums shrink-0">
-              <CoinIcon size={16} />
-              <span>{totalCoins}</span>
-            </span>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <span className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-yellow-300 tabular-nums shrink-0">
+                <CoinIcon size={16} />
+                <span>{totalCoins}</span>
+              </span>
+              <button
+                type="button"
+                onClick={onOpenSettings}
+                aria-label={t.settingsTitle}
+                className="cursor-pointer inline-flex h-7 w-7 items-center justify-center rounded-lg bg-white/8 hover:bg-white/16 border border-white/10 text-sky-100/90 transition-colors shrink-0"
+              >
+                <Settings className="h-3.5 w-3.5" />
+              </button>
+            </div>
           </div>
 
           {/* Subtitle shown on tablet/desktop to keep mobile hero grid spacious */}

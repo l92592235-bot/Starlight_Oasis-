@@ -1,3 +1,4 @@
+import { COPYRIGHT_YEAR, DEVELOPER_NAME } from '../constants/credits';
 import { BiomeId, EnvironmentTheme, Language, SnowDensity } from '../types/game';
 
 export interface Translations {
@@ -106,6 +107,11 @@ export interface Translations {
   };
   scenicSnowmanPhrases: string[];
   scenicTurtlePhrases: string[];
+  settingsTitle: string;
+  closeLabel: string;
+  aboutTitle: string;
+  developerLabel: string;
+  copyrightLine: string;
 }
 
 export const TRANSLATIONS: Record<Language, Translations> = {
@@ -239,6 +245,11 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     scenicSnowmanPhrases: ['قبعة أنيقة!', 'ثلج ناعم', 'مرحباً بك'],
     scenicTurtlePhrases: ['مياه صافية!', 'سباحة هادئة', 'زمرد سعيد'],
+    settingsTitle: 'الإعدادات',
+    closeLabel: 'إغلاق',
+    aboutTitle: 'حول اللعبة / About',
+    developerLabel: 'المطور',
+    copyrightLine: `تطوير وتصميم: ${DEVELOPER_NAME} © ${COPYRIGHT_YEAR}`,
   },
   en: {
     gameTitle: 'Starlight Oasis',
@@ -370,6 +381,11 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     scenicSnowmanPhrases: ['Nice hat!', 'Soft snow', 'Welcome!'],
     scenicTurtlePhrases: ['Clear water!', 'Calm swim', 'Happy shore'],
+    settingsTitle: 'Settings',
+    closeLabel: 'Close',
+    aboutTitle: 'About / حول اللعبة',
+    developerLabel: 'Developer',
+    copyrightLine: `Developed & Designed by ${DEVELOPER_NAME} © ${COPYRIGHT_YEAR}`,
   },
   fr: {
     gameTitle: 'Oasis des Étoiles',
@@ -501,5 +517,10 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     scenicSnowmanPhrases: ['Joli chapeau !', 'Neige douce', 'Bienvenue !'],
     scenicTurtlePhrases: ['Eau limpide !', 'Nage paisible', 'Rivage heureux'],
+    settingsTitle: 'Paramètres',
+    closeLabel: 'Fermer',
+    aboutTitle: 'À propos / About',
+    developerLabel: 'Développeur',
+    copyrightLine: `Développé et conçu par ${DEVELOPER_NAME} © ${COPYRIGHT_YEAR}`,
   },
 };

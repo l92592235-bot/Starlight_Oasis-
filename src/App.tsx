@@ -19,6 +19,7 @@ import {
   Globe,
   ArrowRight,
   ArrowLeft,
+  Settings,
 } from 'lucide-react';
 import { SnowCanvas } from './components/SnowCanvas';
 import { InteractiveDecor } from './components/InteractiveDecor';
@@ -29,6 +30,7 @@ import { GameLogo } from './components/GameLogo';
 import { RunStatusBar } from './components/RunStatusBar';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { OfflineIndicator } from './components/OfflineIndicator';
+import { SettingsModal } from './components/SettingsModal';
 import {
   CharacterShopModal,
   MAX_UPGRADE_LEVEL,
@@ -288,6 +290,7 @@ export default function App() {
   const [dayPhase, setDayPhase] = useState<DayPhase>(initial.dayPhase);
   const [snowDensity, setSnowDensity] = useState<SnowDensity>('gentle');
   const [muted, setMuted] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
   const [ambientWind, setAmbientWind] = useState(false);
   const [backdropFailed, setBackdropFailed] = useState(false);
 
@@ -1940,6 +1943,14 @@ export default function App() {
                 {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
                 <span className="hidden sm:inline">{muted ? t.mutedLabel : t.soundLabel}</span>
               </button>
+              <button
+                type="button"
+                onClick={() => setShowSettings(true)}
+                aria-label={t.settingsTitle}
+                className="cursor-pointer flex items-center justify-center p-1.5 sm:p-2 text-xs font-medium rounded-lg bg-white/10 hover:bg-white/20 text-sky-50 border border-white/15 transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+              >
+                <Settings className="h-4 w-4" />
+              </button>
             </div>
           </header>
         )}
@@ -2115,7 +2126,15 @@ export default function App() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#050E1A]/55 backdrop-blur-[5px] p-4"
         >
           <div className="relative w-full max-w-lg max-h-[92vh] overflow-y-auto touch-pan-y rounded-3xl bg-[#0B192B]/88 backdrop-blur-xl border border-sky-200/25 p-6 sm:p-8 text-center shadow-[0_24px_64px_rgba(3,10,22,0.72)]">
-            {/* Sound toggle corner control */}
+            {/* Settings & Sound corner controls */}
+            <button
+              type="button"
+              onClick={() => setShowSettings(true)}
+              aria-label={t.settingsTitle}
+              className="cursor-pointer absolute top-4 start-4 flex items-center justify-center px-2.5 py-1.5 text-xs font-medium rounded-lg bg-white/10 hover:bg-white/20 text-sky-100 border border-white/15 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+            >
+              <Settings className="h-4 w-4" />
+            </button>
             <button
               type="button"
               onClick={toggleSound}
@@ -2187,6 +2206,11 @@ export default function App() {
               </button>
               <PWAInstallButton language={language} />
             </div>
+
+            {/* Subtle localized developer copyright attribution */}
+            <p className="mt-5 text-[11px] sm:text-xs font-normal tracking-wide text-sky-100/55 select-none">
+              {t.copyrightLine}
+            </p>
           </div>
         </div>
       )}
@@ -2209,6 +2233,7 @@ export default function App() {
           desertUnlockedCount={desertUnlocked.length}
           upgrades={upgrades}
           onOpenWelcome={() => setGameState('WELCOME')}
+          onOpenSettings={() => setShowSettings(true)}
           onSwitchBiome={handleBiomeSwitch}
           onCharacterAction={handleCharacterCardAction}
           onBuyUpgrade={handleBuyUpgrade}
@@ -2354,6 +2379,15 @@ export default function App() {
           </div>
         </div>
       )}
+      <SettingsModal
+        open={showSettings}
+        language={language}
+        t={t}
+        muted={muted}
+        onClose={() => setShowSettings(false)}
+        onChangeLanguage={setLanguage}
+        onToggleSound={toggleSound}
+      />
       <OfflineIndicator language={language} />
     </div>
   );
